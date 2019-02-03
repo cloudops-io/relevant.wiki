@@ -5,11 +5,25 @@
 
 ## Workflow (Web)
 1. Browse to page (static HTML from cloudfront)
-2. Click edit
-  - Get lock on page
+2. Poll for edit lock
+3. Click edit
+  - Lock page for edit
   - Make changes
-3. Hit save
-  - Sends markdown 
+4. Hit save
+  - Sends saveObject
+     - Name (of file, end of URL)
+     - Format (markdown) 
+     - Body of file
+     - Commit message
+5. saveObject --> /save/${wiki-identifier}
+  - if new file
+     - Create file, with body contents
+  - Commit file with commit message
+  - Push commit
+  - Generate static html for page
+  - Update cloudfront cache
+  - Release lock
+  
 
  
 
